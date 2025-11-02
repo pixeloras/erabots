@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erabots | Engineering Tomorrow's Reality</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        /* Custom Styles and Animations */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0d1117; /* A deep, dark blue-gray */
+            color: #c9d1d9;
+        }
+
+        /* Animated Gradient for Borders and Highlights */
+        .animated-gradient {
+            background: linear-gradient(90deg, #30cfd0, #330867, #30cfd0);
+            background-size: 200% 200%;
+            animation: gradient-animation 5s ease infinite;
+        }
+
+        .animated-border-card {
+            position: relative;
+            background-color: #161b22;
+            padding: 1px;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .animated-border-card::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            background: linear-gradient(120deg, #4f46e5, #0ea5e9, #4f46e5);
+            background-size: 300% 300%;
+            z-index: -1;
+            animation: gradient-animation 6s linear infinite;
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
+        }
+
+        .animated-border-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-content {
+            background-color: #161b22;
+            border-radius: 0.7rem;
+            height: 100%;
+            width: 100%;
+        }
+
+
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Scroll-triggered Animations */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navbar Style */
+        #navbar {
+            transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+
+        #navbar.scrolled {
+            background-color: rgba(13, 17, 23, 0.8);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Hero Canvas Background */
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        /* Custom button style */
+        .cta-button {
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transition: color 0.4s ease-in-out;
+        }
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, #30cfd0, #330867);
+            z-index: -1;
+            transition: transform 0.4s ease-in-out;
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+        .cta-button:hover::before {
+            transform: scaleX(1);
+        }
+        .cta-button:hover {
+            color: white;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header id="navbar" class="fixed w-full top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-white">Era<span class="animated-gradient bg-clip-text text-transparent">bots</span></a>
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="#services" class="text-gray-300 hover:text-white transition duration-300">Services</a>
+                <a href="#about" class="text-gray-300 hover:text-white transition duration-300">About</a>
+                <a href="#projects" class="text-gray-300 hover:text-white transition duration-300">Projects</a>
+                <a href="#contact" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-lg transition duration-300">Contact Us</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-white">
+                <i data-feather="menu"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#services" class="block py-2 text-gray-300 hover:text-white">Services</a>
+            <a href="#about" class="block py-2 text-gray-300 hover:text-white">About</a>
+            <a href="#projects" class="block py-2 text-gray-300 hover:text-white">Projects</a>
+            <a href="#contact" class="block mt-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-lg text-center">Contact Us</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="relative h-screen flex items-center justify-center text-center overflow-hidden">
+            <canvas id="hero-canvas"></canvas>
+            <div class="relative z-10 px-6">
+                <h1 class="text-4xl md:text-6xl font-bold text-white leading-tight mb-4 animate-fade-in-down">
+                    Engineering <span class="animated-gradient bg-clip-text text-transparent">Tomorrow's Reality</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-8 animate-fade-in-up">
+                    From drone automation to robotics prototyping, we provide the expertise to turn your innovative ideas into tangible solutions.
+                </p>
+                <a href="#services" class="cta-button bg-transparent border-2 border-indigo-500 text-indigo-400 font-bold py-3 px-8 rounded-full text-lg uppercase tracking-wider transition duration-300">
+                    Explore Our Services
+                </a>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12 fade-in-section">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white">What We Offer</h2>
+                    <div class="w-24 h-1 animated-gradient mx-auto mt-4 rounded"></div>
+                    <p class="text-gray-400 mt-4 max-w-2xl mx-auto">Expert guidance and hands-on support across the tech frontier.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Service Card 1 -->
+                    <div class="fade-in-section animated-border-card">
+                        <div class="card-content p-8 flex flex-col items-center text-center h-full">
+                           <div class="bg-gray-800 p-4 rounded-full mb-6"><i data-feather="send" class="w-8 h-8 text-indigo-400"></i></div>
+                            <h3 class="text-xl font-bold text-white mb-3">Drone Solutions</h3>
+                            <p class="text-gray-400 flex-grow">Assistance in building FPV, Racing, and Cinema drones tailored to your specific needs.</p>
+                        </div>
+                    </div>
+                    <!-- Service Card 2 -->
+                    <div class="fade-in-section animated-border-card" style="transition-delay: 150ms;">
+                        <div class="card-content p-8 flex flex-col items-center text-center h-full">
+                            <div class="bg-gray-800 p-4 rounded-full mb-6"><i data-feather="cpu" class="w-8 h-8 text-indigo-400"></i></div>
+                            <h3 class="text-xl font-bold text-white mb-3">Automation Systems</h3>
+                            <p class="text-gray-400 flex-grow">Support in automating homes, offices, and schools for enhanced efficiency and comfort.</p>
+                        </div>
+                    </div>
+                    <!-- Service Card 3 -->
+                    <div class="fade-in-section animated-border-card" style="transition-delay: 300ms;">
+                        <div class="card-content p-8 flex flex-col items-center text-center h-full">
+                           <div class="bg-gray-800 p-4 rounded-full mb-6"><i data-feather="box" class="w-8 h-8 text-indigo-400"></i></div>
+                            <h3 class="text-xl font-bold text-white mb-3">Robotics Prototyping</h3>
+                            <p class="text-gray-400 flex-grow">From concept to creation, we help transform your ideas into real-life robotic products.</p>
+                        </div>
+                    </div>
+                    <!-- Service Card 4 -->
+                    <div class="fade-in-section animated-border-card" style="transition-delay: 450ms;">
+                         <div class="card-content p-8 flex flex-col items-center text-center h-full">
+                           <div class="bg-gray-800 p-4 rounded-full mb-6"><i data-feather="award" class="w-8 h-8 text-indigo-400"></i></div>
+                            <h3 class="text-xl font-bold text-white mb-3">Final Year Projects</h3>
+                            <p class="text-gray-400 flex-grow">Expert mentorship for academic and professional engineering projects.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brand Identity Section -->
+        <section id="about" class="py-20 bg-gray-900/50">
+            <div class="container mx-auto px-6 text-center">
+                 <div class="text-center mb-12 fade-in-section">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white">Our Core Values</h2>
+                    <div class="w-24 h-1 animated-gradient mx-auto mt-4 rounded"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                    <div class="fade-in-section">
+                        <div class="text-indigo-400 mb-4"><i data-feather="zap" class="w-12 h-12 mx-auto"></i></div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Innovative</h3>
+                        <p class="text-gray-400">We champion cutting-edge technology, constantly exploring new frontiers to deliver forward-thinking solutions.</p>
+                    </div>
+                    <div class="fade-in-section" style="transition-delay: 150ms;">
+                        <div class="text-indigo-400 mb-4"><i data-feather="users" class="w-12 h-12 mx-auto"></i></div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Supportive</h3>
+                        <p class="text-gray-400">Our approach is built on partnership, offering hands-on assistance and expert guidance every step of the way.</p>
+                    </div>
+                    <div class="fade-in-section" style="transition-delay: 300ms;">
+                        <div class="text-indigo-400 mb-4"><i data-feather="trending-up" class="w-12 h-12 mx-auto"></i></div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Empowering</h3>
+                        <p class="text-gray-400">We aim to empower the next generation of engineers and tech leaders, turning passion into proficiency.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12 fade-in-section">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white">Showcase of Innovation</h2>
+                    <div class="w-24 h-1 animated-gradient mx-auto mt-4 rounded"></div>
+                    <p class="text-gray-400 mt-4 max-w-2xl mx-auto">While specific client projects are confidential, here's a glimpse into the type of work we enable.</p>
+                </div>
+                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="group relative overflow-hidden rounded-lg fade-in-section">
+                        <img src="https://imgs.search.brave.com/1hCpOjBq6E6ZRd8Qf6IJ8W6OEj-jetqDQWrFifuMLAM/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/Z3JlcG93LmNvbS91/ZWRpdG9yL3BocC91/cGxvYWQvaW1hZ2Uv/MjAyNTA2MTAvMTc0/OTUyNzczNTExNzEz/OS5wbmc" alt="FPV Drone" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black bg-opacity-60 flex items-end p-6">
+                            <h3 class="text-white text-xl font-bold">FPV Drone Build</h3>
+                        </div>
+                    </div>
+                    <div class="group relative overflow-hidden rounded-lg fade-in-section" style="transition-delay: 150ms;">
+                        <img src="https://imgs.search.brave.com/8tI0Azp3bD4eUUbsASb76ghHbX5Ey76CA0oSGcztqKk/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMTY0/NzU4MDg3OC9waG90/by9odW1hbi11c2Ut/c21hcnRwaG9uZS1o/b3VzZS1zbWFydC1o/b21lLWF1dG9tYXRp/b24tY29udHJvbC1z/eXN0ZW0tYXBwLWlv/dC1jb25uZWN0ZWQt/b2JqZWN0LmpwZz9i/PTEmcz02MTJ4NjEy/Jnc9MCZrPTIwJmM9/bVdZa21VUWhEdnBp/SnhlcGlEUm5Ed0NS/QTNZSVdiNFlkdFpk/ZXhwa3dtaz0" alt="Smart Office Automation" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black bg-opacity-60 flex items-end p-6">
+                            <h3 class="text-white text-xl font-bold">Smart Office Automation</h3>
+                        </div>
+                    </div>
+                    <div class="group relative overflow-hidden rounded-lg fade-in-section" style="transition-delay: 300ms;">
+                        <img src="https://imgs.search.brave.com/__ZJFrGdRjiVsMwrXC9k942PGNCqVnRXzX3l92cuwtQ/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL0kv/MzFNUEdBaXFnVUwu/anBn" alt="Robotic Arm Prototype" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black bg-opacity-60 flex items-end p-6">
+                            <h3 class="text-white text-xl font-bold">Robotic Arm Prototype</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 bg-gray-900/50">
+            <div class="container mx-auto px-6 text-center">
+                 <div class="text-center mb-12 fade-in-section">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white">Let's Build Together</h2>
+                    <div class="w-24 h-1 animated-gradient mx-auto mt-4 rounded"></div>
+                    <p class="text-gray-400 mt-4 max-w-2xl mx-auto">Have an idea? Let's talk about how we can bring it to life.</p>
+                </div>
+                <div class="fade-in-section flex flex-col md:flex-row justify-center items-center gap-8 text-lg">
+                    <a href="mailto:erabotsof@gmail.com" class="flex items-center gap-3 text-gray-300 hover:text-indigo-400 transition duration-300">
+                        <i data-feather="mail"></i>
+                        <span>erabotsof@gmail.com</span>
+                    </a>
+                     <a href="https://www.instagram.com/era_bots" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-gray-300 hover:text-indigo-400 transition duration-300">
+                        <i data-feather="instagram"></i>
+                        <span>@era_bots</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800">
+        <div class="container mx-auto px-6 py-6 text-center text-gray-500">
+            <p>&copy; 2025 Erabots. All Rights Reserved. Engineering Tomorrow's Reality.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Feather Icons
+        feather.replace();
+        
+        // --- Navbar Scroll Effect ---
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // --- Mobile Menu Toggle ---
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // --- Intersection Observer for Fade-in Animations ---
+        const sections = document.querySelectorAll('.fade-in-section');
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // --- Hero Canvas Animation ---
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        let particlesArray;
+
+        function setCanvasSize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+
+            update() {
+                if (this.x > canvas.width || this.x < 0) {
+                    this.directionX = -this.directionX;
+                }
+                if (this.y > canvas.height || this.y < 0) {
+                    this.directionY = -this.directionY;
+                }
+                this.x += this.directionX;
+                this.y += this.directionY;
+                this.draw();
+            }
+        }
+
+        function init() {
+            setCanvasSize();
+            particlesArray = [];
+            let numberOfParticles = (canvas.height * canvas.width) / 9000;
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 2) + 1;
+                let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                let directionX = (Math.random() * .4) - .2;
+                let directionY = (Math.random() * .4) - .2;
+                let color = 'rgba(79, 70, 229, 0.6)';
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+        
+        function connect() {
+            let opacityValue = 1;
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x)) +
+                                 ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    
+                    if (distance < (canvas.width/7) * (canvas.height/7)) {
+                        opacityValue = 1 - (distance/20000);
+                        ctx.strokeStyle = `rgba(129, 140, 248, ${opacityValue})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0, 0, innerWidth, innerHeight);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            connect();
+        }
+
+        window.addEventListener('resize', () => {
+            init();
+        });
+
+        init();
+        animate();
+    </script>
+</body>
+</html>
